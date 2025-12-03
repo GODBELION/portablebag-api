@@ -1,0 +1,22 @@
+# 🔗 ENDPOINTS — API Portable Bag
+# Servidor local: http://localhost:3000
+
+## 🏠 Raíz
+GET    /api                         → Mensaje de bienvenida (verifica que la API está activa)
+
+## 📦 Productos (públicos)
+GET    /api/productos               → Listar todos los productos
+GET    /api/productos/:id           → Obtener producto por ID
+
+## 👤 Autenticación (pública)
+POST   /api/usuarios/registrar      → Registrar nuevo usuario (JSON: {nombre, email, password})
+POST   /api/usuarios/login          → Iniciar sesión (JSON: {email, password}) → devuelve token JWT
+
+## 🛒 Carrito (requiere JWT)
+GET    /api/carrito                 → Obtener carrito del usuario actual
+POST   /api/carrito                 → Agregar producto al carrito (JSON: {productoId, cantidad})
+DELETE /api/carrito/:productoId     → Eliminar producto del carrito
+
+## 📦 Pedidos (requiere JWT)
+POST   /api/pedidos                 → Crear nuevo pedido (JSON: {direccion, metodoPago, total, items})
+GET    /api/pedidos                 → Listar historial de pedidos del usuario
